@@ -21,7 +21,6 @@ button {
 
 button:hover {
   background: linear-gradient(to bottom, var(--button-hover-start) 5%, var(--button-hover-end) 100%);
-  background-color: var(--button-hover-bg);
 }
 
 p,

@@ -1,21 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
-  --navbar-bg: #467ea1;
-  --navbar-text: #2f234f;
-  --navbar-text-active: #ffffff;
-  --nav-mobile-bg: #2d5873;
   --nav-mobile-text: #ffffff;
   --nav-link-color: var(--navbar-text);
   --nav-link-active-color: var(--navbar-text-active);
-}
-
-[data-theme="light"] {
-  --navbar-bg: #467ea1;
-  --navbar-text: #ffffff;
-  --navbar-text-active: #ffffff;
-  --nav-mobile-bg: #2d5873;
-  --nav-mobile-text: #ffffff;
 }
 
 .container {

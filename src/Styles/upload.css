@@ -1,9 +1,5 @@
 :root {
-  --upload-text: #ffffff;
-}
-
-[data-theme="light"] {
-  --upload-text: #000000;
+  --upload-text: var(--text-color);
 }
 
 .uploadButtonDiv {

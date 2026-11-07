@@ -1,15 +1,5 @@
 :root {
-  --form-text: #ffffff;
-  --input-bg: #000000;
-  --input-border: #888888;
-  --input-text: #ffffff;
-}
-
-[data-theme="light"] {
-  --form-text: #000000;
-  --input-bg: #ffffff;
-  --input-border: #888888;
-  --input-text: #000000;
+  --form-text: var(--text-color);
 }
 
 .formDiv {

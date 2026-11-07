@@ -121,7 +121,7 @@
 
 .settings-button.primary {
   background-color: var(--navbar-bg);
-  color: white;
+  color: var(--color-inverse-text);
   border-color: var(--navbar-bg);
 }
 
@@ -217,7 +217,7 @@
 .danger-btn:hover:not(:disabled) {
   background: linear-gradient(to bottom, var(--color-danger) 5%, var(--color-danger-dark) 100%) !important;
   border-color: var(--color-danger) !important;
-  color: white !important;
+  color: var(--color-inverse-text) !important;
 }
 
 .settings-message {
@@ -321,7 +321,7 @@
 .confirm-delete-btn:hover {
   background: linear-gradient(to bottom, var(--color-danger) 5%, var(--color-danger-dark) 100%);
   border-color: var(--color-danger);
-  color: white;
+  color: var(--color-inverse-text);
 }
 
 .cancel-modal-btn {
@@ -332,7 +332,7 @@
 .cancel-modal-btn:hover {
   background: linear-gradient(to bottom, var(--color-cancel) 5%, var(--color-cancel-dark) 100%);
   border-color: var(--color-cancel);
-  color: white;
+  color: var(--color-inverse-text);
 }
 
 @media (max-width: 600px) {

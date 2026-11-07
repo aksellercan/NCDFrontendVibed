@@ -17,6 +17,9 @@ function getHashFolderId(): number | null {
   return Number.isInteger(id) && id >= 0 ? id : null;
 }
 
+// Matches the mobile breakpoint in filelist.css (@media max-width: 768px).
+const desktopSelectModeQuery = window.matchMedia('(min-width: 769px)');
+
 export function FileList() {
   const initialHashId = getHashFolderId();
   const storedFolderId = checkSessionStorageFolderID();
@@ -45,7 +48,9 @@ export function FileList() {
   const [files, setFiles] = useState<FileItemDTO[]>([]);
   const [folders, setFolders] = useState<FolderItemDTO[]>([]);
 
-  const [selectMode, setSelectMode] = useState(false);
+  // Select mode is on by default on desktop (above the 768px mobile
+  // breakpoint); on mobile it stays a manual toggle via the options menu.
+  const [selectMode, setSelectMode] = useState(() => desktopSelectModeQuery.matches);
   const [selectedFiles, setSelectedFiles] = useState<Set<number>>(new Set());
   const [selectedFolders, setSelectedFolders] = useState<Set<number>>(new Set());
 
@@ -61,6 +66,20 @@ export function FileList() {
   const renameInputRef = useRef<HTMLInputElement>(null);
   const addMenuRef = useRef<HTMLDivElement>(null);
   const optionsMenuRef = useRef<HTMLDivElement>(null);
+
+  // Keep select mode in sync with the desktop breakpoint while resizing.
+  useEffect(() => {
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      setSelectMode(event.matches);
+      if (!event.matches) {
+        // Leaving desktop range: drop any pending selection state, same as exiting manually.
+        setSelectedFiles(new Set());
+        setSelectedFolders(new Set());
+      }
+    };
+    desktopSelectModeQuery.addEventListener('change', handleBreakpointChange);
+    return () => desktopSelectModeQuery.removeEventListener('change', handleBreakpointChange);
+  }, []);
 
   function checkSessionStorageSorting(): string {
     const stored = sessionStorage.getItem("file_list");

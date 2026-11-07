@@ -1,17 +1,5 @@
 :root {
-    --file-card-bg: #333333;
     --file-card-text: inherit;
-    --hover-gradient-start: #5972a7;
-    --hover-gradient-end: #637aad;
-    --hover-bg: #5972a7;
-}
-
-[data-theme="light"] {
-    --file-card-bg: #f7f7f7;
-    --file-card-text: inherit;
-    --hover-gradient-start: #5972a7;
-    --hover-gradient-end: #637aad;
-    --hover-bg: #5972a7;
 }
 
 .fileDiv,
@@ -230,12 +218,12 @@
 
 .mode-switch button:hover {
     background: linear-gradient(to bottom, var(--button-hover-start) 5%, var(--button-hover-end) 100%);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .mode-switch button.active {
     background-color: var(--hover-bg);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .loading-more {
@@ -259,7 +247,7 @@
 
 .select-mode-btn.active {
     background-color: var(--hover-bg);
-    color: white;
+    color: var(--color-inverse-text);
     border-color: var(--hover-bg);
 }
 
@@ -310,7 +298,7 @@
 .delete-btn:hover {
     background: linear-gradient(to bottom, var(--color-danger) 5%, var(--color-danger-dark) 100%);
     border-color: var(--color-danger);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .move-btn {
@@ -321,7 +309,7 @@
 .move-btn:hover {
     background: linear-gradient(to bottom, var(--color-success) 5%, var(--color-success-dark) 100%);
     border-color: var(--color-success);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .cancel-selection-btn {
@@ -332,7 +320,7 @@
 .cancel-selection-btn:hover {
     background: linear-gradient(to bottom, var(--color-cancel) 5%, var(--color-cancel-dark) 100%);
     border-color: var(--color-cancel);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .rename-input {
@@ -555,7 +543,7 @@
 .confirm-delete-btn:hover {
     background: linear-gradient(to bottom, var(--color-danger) 5%, var(--color-danger-dark) 100%);
     border-color: var(--color-danger);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .cancel-modal-btn {
@@ -566,7 +554,7 @@
 .cancel-modal-btn:hover {
     background: linear-gradient(to bottom, var(--color-cancel) 5%, var(--color-cancel-dark) 100%);
     border-color: var(--color-cancel);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-overlay {
@@ -597,7 +585,7 @@
     right: -10px;
     background: transparent;
     border: none;
-    color: white;
+    color: var(--color-inverse-text);
     font-size: 24px;
     cursor: pointer;
     z-index: 1002;
@@ -638,7 +626,7 @@
 }
 
 .preview-filename {
-    color: white;
+    color: var(--color-inverse-text);
     margin: 12px 0 8px;
     font-size: 14px;
     text-align: center;
@@ -659,7 +647,7 @@
     border: 2px solid var(--button-bg);
     border-radius: 6px;
     background: transparent;
-    color: white;
+    color: var(--color-inverse-text);
     cursor: pointer;
     font-size: 13px;
     transition: all 0.2s;
@@ -678,7 +666,7 @@
 .preview-download-btn:hover {
     background: linear-gradient(to bottom, var(--color-info) 5%, var(--color-info-dark) 100%);
     border-color: var(--color-info);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-rename-btn {
@@ -689,7 +677,7 @@
 .preview-rename-btn:hover {
     background: linear-gradient(to bottom, var(--color-warning) 5%, var(--color-warning-dark) 100%);
     border-color: var(--color-warning);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-folder-btn {
@@ -700,7 +688,7 @@
 .preview-folder-btn:hover {
     background: linear-gradient(to bottom, var(--color-success) 5%, var(--color-success-dark) 100%);
     border-color: var(--color-success);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-mark-btn {
@@ -711,7 +699,7 @@
 .preview-mark-btn:hover {
     background: linear-gradient(to bottom, var(--color-mark) 5%, var(--color-mark-dark) 100%);
     border-color: var(--color-mark);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-delete-btn {
@@ -722,7 +710,7 @@
 .preview-delete-btn:hover {
     background: linear-gradient(to bottom, var(--color-danger) 5%, var(--color-danger-dark) 100%);
     border-color: var(--color-danger);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-cancel-btn {
@@ -733,7 +721,7 @@
 .preview-cancel-btn:hover {
     background: linear-gradient(to bottom, var(--color-cancel) 5%, var(--color-cancel-dark) 100%);
     border-color: var(--color-cancel);
-    color: white;
+    color: var(--color-inverse-text);
 }
 
 .preview-nav-btn {
@@ -746,7 +734,7 @@
     border-radius: 50%;
     border: 2px solid var(--color-highlight-subtle);
     background: var(--color-overlay-light);
-    color: white;
+    color: var(--color-inverse-text);
     font-size: 34px;
     line-height: 1;
     cursor: pointer;

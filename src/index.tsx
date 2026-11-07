@@ -8,7 +8,7 @@ import reportWebVitals from './reportWebVitals';
 
 const storedTheme = localStorage.getItem('theme');
 if (storedTheme) {
-  document.body.setAttribute('data-theme', storedTheme);
+  document.documentElement.setAttribute('data-theme', storedTheme);
 }
 
 applyUserProfile(loadUserProfile());
