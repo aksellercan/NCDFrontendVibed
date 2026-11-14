@@ -6,12 +6,10 @@ import App from './App';
 import { ThemeProvider } from './Context/ThemeContext';
 import reportWebVitals from './reportWebVitals';
 
-const storedTheme = localStorage.getItem('theme');
-if (storedTheme) {
-  document.documentElement.setAttribute('data-theme', storedTheme);
-}
+const userProfile = loadUserProfile();
+document.documentElement.setAttribute('data-theme', userProfile.preferences.theme);
 
-applyUserProfile(loadUserProfile());
+applyUserProfile(userProfile);
 
 // Drop the entries written by the old localStorage cache, they are not used
 // anymore and would otherwise stay in the browser forever.

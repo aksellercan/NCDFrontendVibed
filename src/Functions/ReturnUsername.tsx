@@ -1,4 +1,6 @@
+import { loadUserProfile } from "./UserProfile";
+
 export function ReturnUsername(): string {
-    const user = localStorage.getItem("user");
-    return (user === null ? "Logged out" : `User ${user}`);
+    const name = loadUserProfile().name;
+    return (name === null ? "Logged out" : `User ${name}`);
 }

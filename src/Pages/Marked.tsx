@@ -8,6 +8,7 @@ import { FilePreview, isPreviewable } from "../Components/FilePreview";
 import "../Styles/filelist.css"
 import { FileItemDTO, FolderItemDTO } from "../types";
 import { formatBytes, formatDate } from "../Functions/Numbers";
+import { getViewMode, setViewMode as persistViewMode } from "../Functions/UserProfile";
 
 const SCROLL_THRESHOLD = 300;
 const GRID_PADDING = 30;
@@ -18,12 +19,6 @@ const LIST_ROW_HEIGHT = 92;
 const MAX_PAGE_SIZE = 120;
 
 type Mode = "FOLDERS" | "FILES";
-
-function checkLocalStorageViewMode(): string {
-  const stored = localStorage.getItem("file_list");
-  if (stored === null) return "GRID";
-  return JSON.parse(stored).view_mode;
-}
 
 function computePageSize(viewMode: string): number {
   const width = window.innerWidth;
@@ -44,8 +39,8 @@ export function Marked() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [foldersHasMore, setFoldersHasMore] = useState(true);
   const [filesHasMore, setFilesHasMore] = useState(true);
-  const [viewMode, setViewMode] = useState(checkLocalStorageViewMode());
-  const [pageSize] = useState(() => computePageSize(checkLocalStorageViewMode()));
+  const [viewMode, setViewMode] = useState(getViewMode());
+  const [pageSize] = useState(() => computePageSize(getViewMode()));
   const [message, setMessage] = useState("");
   const [previewFileId, setPreviewFileId] = useState<number | null>(null);
   const navigate = useNavigate();
@@ -165,7 +160,7 @@ export function Marked() {
 
   function onViewModeChange(chosenValue: string) {
     setViewMode(chosenValue);
-    localStorage.setItem("file_list", JSON.stringify({ view_mode: chosenValue }));
+    persistViewMode(chosenValue);
   }
 
   function navigateToFolder(folderId: number, folderName: string) {

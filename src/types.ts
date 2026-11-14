@@ -35,8 +35,13 @@ export interface CurrentUserDTO {
 
 export type DeletionOptions = 'NORMAL' | 'NUCLEAR' | 'ONLY_IO';
 
+export type Theme = 'light' | 'dark';
+
 export interface UserProfile {
-  appearance: {
-    accentColor: string;
+  name: string | null;
+  preferences: {
+    theme: Theme;
+    appearance_colour: string;
+    view_mode: string;
   };
 }

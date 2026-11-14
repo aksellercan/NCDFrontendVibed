@@ -9,6 +9,7 @@ import { CreateFolder } from "../Functions/CreateFolder";
 import { markItem } from "../Functions/MarkItem";
 import { FileItemDTO, FolderItemDTO } from "../types";
 import { formatBytes, formatDate } from "../Functions/Numbers";
+import { getViewMode, setViewMode as persistViewMode } from "../Functions/UserProfile";
 
 function getHashFolderId(): number | null {
   const hash = window.location.hash.replace(/^#/, "");
@@ -43,7 +44,7 @@ export function FileList() {
   );
   const [sortType, setSortType] = useState(checkSessionStorageSorting());
   const [filterType, setFilterType] = useState("DEFAULT");
-  const [viewMode, setViewMode] = useState(checkLocalStorageViewMode());
+  const [viewMode, setViewMode] = useState(getViewMode());
 
   const [files, setFiles] = useState<FileItemDTO[]>([]);
   const [folders, setFolders] = useState<FolderItemDTO[]>([]);
@@ -87,12 +88,6 @@ export function FileList() {
     return JSON.parse(stored).sort_type;
   }
 
-  function checkLocalStorageViewMode(): string {
-    const stored = localStorage.getItem("file_list");
-    if (stored === null) return "GRID";
-    return JSON.parse(stored).view_mode;
-  }
-
   function checkSessionStorageNavigationHistory(): number[] {
     const stored = sessionStorage.getItem("file_list");
     if (stored === null) return [0];
@@ -125,7 +120,7 @@ export function FileList() {
       sort_type: sortType,
       breadcrumbs: crumbs
     }));
-    localStorage.setItem("file_list", JSON.stringify({ view_mode: viewMode }));
+    persistViewMode(viewMode);
   }
 
   const selectedCount = selectedFiles.size + selectedFolders.size;
@@ -174,7 +169,7 @@ export function FileList() {
 
   function onViewModeChange(chosenValue: string) {
     setViewMode(chosenValue);
-    localStorage.setItem("file_list", JSON.stringify({ view_mode: chosenValue }));
+    persistViewMode(chosenValue);
   }
 
   function goBack() {

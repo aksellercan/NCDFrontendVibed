@@ -3,6 +3,7 @@ import "../Styles/navbar.css"
 import { useState, useEffect, useRef } from "react";
 import { DarkModeHandler } from "../Functions/DarkModeHandler";
 import { ReturnUsername } from "../Functions/ReturnUsername";
+import { loadUserProfile, updateUserProfile } from "../Functions/UserProfile";
 
 export function Navbar() {
     const [showNav, setShowNav] = useState(false)
@@ -26,7 +27,7 @@ export function Navbar() {
             credentials: "include"
         }).then((r) => {
             console.log("Status code", r.status);
-            localStorage.removeItem("user");
+            updateUserProfile({ name: null });
             sessionStorage.removeItem("file_list");
             window.location.reload();
         }).catch((e) => console.error(e));
@@ -45,7 +46,7 @@ export function Navbar() {
         }
     }, [])
 
-    const isLoggedIn = localStorage.getItem("user") !== null
+    const isLoggedIn = loadUserProfile().name !== null
 
     return (
         <nav className="navbar">

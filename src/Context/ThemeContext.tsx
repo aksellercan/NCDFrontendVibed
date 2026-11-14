@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-
-type Theme = 'light' | 'dark';
+import { Theme } from '../types';
+import { loadUserProfile, updateUserProfile } from '../Functions/UserProfile';
 
 interface ThemeContextType {
   theme: Theme;
@@ -10,17 +10,11 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('theme');
-    if (stored) {
-      return stored as Theme;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  const [theme, setTheme] = useState<Theme>(() => loadUserProfile().preferences.theme);
 
   useEffect(() => {
-    localStorage.setItem('theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
+    updateUserProfile({ preferences: { theme } });
   }, [theme]);
 
   const toggleTheme = () => {

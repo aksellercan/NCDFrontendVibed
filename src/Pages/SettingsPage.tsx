@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { StartScan, StartScanWithOptions, ScanResponse, ScanDepthOption, ScanThumbnailOption } from '../Functions/StartScan';
 import { convertToNumber } from '../Functions/Numbers';
 import { CurrentUserDTO, DeletionOptions, UserProfile } from '../types';
-import { loadUserProfile, saveUserProfile, applyUserProfile } from '../Functions/UserProfile';
+import { loadUserProfile, saveUserProfile, updateUserProfile, applyUserProfile } from '../Functions/UserProfile';
 import '../Styles/settings.css';
 
 const DEPTH_OPTIONS: ScanDepthOption[] = [
@@ -68,7 +68,7 @@ export function SettingsPage() {
   function handleAccentColorChange(e: React.ChangeEvent<HTMLInputElement>) {
     const nextProfile: UserProfile = {
       ...userProfile,
-      appearance: { ...userProfile.appearance, accentColor: e.currentTarget.value }
+      preferences: { ...userProfile.preferences, appearance_colour: e.currentTarget.value }
     };
     setUserProfile(nextProfile);
     saveUserProfile(nextProfile);
@@ -139,7 +139,7 @@ export function SettingsPage() {
       if (response.success !== false) {
         setUserMessage("Name updated successfully");
         if (response.object?.name) {
-          localStorage.setItem("user", response.object.name);
+          updateUserProfile({ name: response.object.name });
         }
         fetchUserInfo();
       } else {
@@ -200,7 +200,7 @@ export function SettingsPage() {
         credentials: "include"
       }).then(r => r.json());
       if (response.success !== false) {
-        localStorage.removeItem("user");
+        updateUserProfile({ name: null });
         sessionStorage.removeItem("file_list");
         window.location.reload();
       } else {
@@ -438,7 +438,7 @@ export function SettingsPage() {
               <input
                 id="accent-color"
                 type="color"
-                value={userProfile.appearance.accentColor}
+                value={userProfile.preferences.appearance_colour}
                 onChange={handleAccentColorChange}
                 className="settings-input"
               />
