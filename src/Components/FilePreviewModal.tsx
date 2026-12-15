@@ -10,7 +10,7 @@ function isVideoFile(fileName: string): boolean {
 }
 
 interface FilePreviewModalProps {
-  // Url of the media shown in the viewer, the browser loads and caches it.
+  // Url of the media shown in the viewer, fetched with credentials so auth errors can be handled.
   imageUrl: string;
   fileId: number;
   fileName: string;
@@ -53,8 +53,11 @@ export function FilePreviewModal({
   const isVideo = isVideoFile(fileName);
 
   const [mediaError, setMediaError] = useState<string | null>(null);
+  const [mediaSrc, setMediaSrc] = useState<string | null>(null);
+  const [mediaLoading, setMediaLoading] = useState(false);
 
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     setMarked(initialMarked ?? false);
@@ -65,14 +68,68 @@ export function FilePreviewModal({
   }, [fileName]);
 
   useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+
     setMediaError(null);
+    setMediaSrc(null);
+    setMediaLoading(true);
+
+    // Revoke previous object URL before loading a new one.
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+
+    (async () => {
+      try {
+        const response = await fetch(imageUrl, {
+          method: "GET",
+          credentials: "include",
+          signal: controller.signal,
+        });
+
+        if (cancelled) return;
+
+        if (!response.ok) {
+          // 401 unauthenticated is handled globally (redirect to login).
+          // Do not show a file-load error for auth failures.
+          if (response.status === 401) {
+            return;
+          }
+          setMediaError("Could not load file");
+          return;
+        }
+
+        const blob = await response.blob();
+        if (cancelled) return;
+
+        const objectUrl = URL.createObjectURL(blob);
+        objectUrlRef.current = objectUrl;
+        setMediaSrc(objectUrl);
+      } catch (e: any) {
+        if (cancelled || e?.name === "AbortError") return;
+        setMediaError("Could not load file");
+      } finally {
+        if (!cancelled) setMediaLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, [imageUrl]);
 
-  // Halt any in-flight media loading when the viewer is unmounted.
+  // Halt any in-flight media loading and release blob URL when unmounted.
   useEffect(() => {
     return () => {
       const media = mediaRef.current;
-      if (media) media.src = "";
+      if (media) media.removeAttribute("src");
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+        objectUrlRef.current = null;
+      }
     };
   }, []);
 
@@ -175,22 +232,27 @@ export function FilePreviewModal({
         <div className="preview-content-container">
           {mediaError ? (
             <p className="preview-filename">{mediaError}</p>
-          ) : isVideo ? (
-            <video
-              ref={mediaRef as React.RefObject<HTMLVideoElement>}
-              src={imageUrl}
-              controls
-              className="preview-video"
-            />
-          ) : (
-            <img
-              ref={mediaRef as React.RefObject<HTMLImageElement>}
-              src={imageUrl}
-              alt={fileName}
-              className="preview-image"
-              onError={() => setMediaError("Could not load file")}
-            />
-          )}
+          ) : mediaLoading ? (
+            <p className="preview-filename">Loading...</p>
+          ) : mediaSrc ? (
+            isVideo ? (
+              <video
+                ref={mediaRef as React.RefObject<HTMLVideoElement>}
+                src={mediaSrc}
+                controls
+                className="preview-video"
+                onError={() => setMediaError("Could not load file")}
+              />
+            ) : (
+              <img
+                ref={mediaRef as React.RefObject<HTMLImageElement>}
+                src={mediaSrc}
+                alt={fileName}
+                className="preview-image"
+                onError={() => setMediaError("Could not load file")}
+              />
+            )
+          ) : null}
         </div>
         <p className="preview-filename">{fileName}</p>
         <div className="preview-actions">
