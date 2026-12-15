@@ -13,15 +13,10 @@ import { useEffect } from "react";
 import { FetchUserDetails } from "./Functions/FetchUserDetails";
 
 function App() {
-    let useEffectRunCount = 0;
     useEffect(() => {
-        if (useEffectRunCount >= 1) {
-            return;
-        }
         FetchUserDetails();
         console.debug("check if user is authenticated still...")
-        useEffectRunCount++;
-    });
+    }, []);
 
     return (
         <Router>

@@ -2,9 +2,12 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import "./index.css"
 import { loadUserProfile, applyUserProfile } from "./Functions/UserProfile";
+import { installAuthInterceptors } from "./Functions/authSession";
 import App from './App';
 import { ThemeProvider } from './Context/ThemeContext';
 import reportWebVitals from './reportWebVitals';
+
+installAuthInterceptors();
 
 const userProfile = loadUserProfile();
 document.documentElement.setAttribute('data-theme', userProfile.preferences.theme);
